@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+    <div id="app">
+        <h1 id="header">Nhà xuất bản ABZ</h1>
+        <h1 id="title">DANH MỤC CÁC BÀI BÁO</h1>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên bài báo</th>
+                    <th>Tên nhóm tác giả</th>
+                    <th>Chỉ số ISBN</th>
+                    <th>Số trang</th>
+                    <th>Năm xuất bản</th>
+                    <th>Ảnh bài báo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if(list.length) { %>
+                    <% for(let i=0 ; i < list.length; i++) {%>
+                        <tr>
+                            <td>
+                                <%= i+1 %>
+                            </td>
+                            <td>
+                                <%= list[i].paper_name %>
+                            </td>
+                            <td>
+                                <%= list[i].paper_author %>
+                            </td>
+                            <td>
+                                <%= list[i].paper_isbn %>
+                            </td>
+                            <td>
+                                <%= list[i].paper_page %>
+                            </td>
+                            <td>
+                                <%= list[i].paper_year %>
+                            </td>
+                            <td><img src="<%= list[i].paper_image %>" alt="image" width="100px" height="100px">
+                            </td>
+                        </tr>
+
+                        <%}%>
+                            <% } else {%>
+                                <tr>
+                                    <td colspan="7" id="no">Không có dữ liệu</td>
+                                </tr>
+                                <% } %>
+
+            </tbody>
+        </table>
+
+        <div id="form">
+            <h1 id="title">FORM THÊM BÀI BÁO</h1>
+            <form action="/add" method="post" enctype="multipart/form-data">
+                <label for="name">Tên bài báo</label>
+                <input type="text" name="name" id="name" required>
+                <label for="author">Tên nhóm tác giả</label>
+                <input type="text" name="author" id="author" required>
+                <label for="isbn">Chỉ số ISBN</label>
+                <input type="text" name="isbn" id="isbn" required>
+                <label for="page">Số trang</label>
+                <input type="number" name="page" id="page" required>
+                <label for="year">Năm xuất bản</label>
+                <input type="number" name="year" id="year" required>
+                <label for="image">Ảnh bài báo</label>
+                <input type="file" name="image" id="image" accept="image/*" required>
+                <button type="submit">Thêm</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
